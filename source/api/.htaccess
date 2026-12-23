@@ -1,0 +1,26 @@
+# Only contact.php should be directly reachable in /api/
+Options -Indexes
+
+<FilesMatch "^(config\.php|db\.php|schema\.sql|composer\.(json|lock))$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(log|bak|env|ini|sql|md)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_alias.c>
+  RedirectMatch 403 ^/api/vendor/.*$
+</IfModule>
